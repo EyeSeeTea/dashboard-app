@@ -4,11 +4,12 @@ import PropTypes from 'prop-types'
 import React, { useState } from 'react'
 import { connect } from 'react-redux'
 import {
+    FILTER_ORG_UNIT,
     acRemoveItemFilter,
     acClearItemFilters,
 } from '../../../actions/itemFilters.js'
 import ConfirmActionDialog from '../../../components/ConfirmActionDialog.jsx'
-import { msGetNamedItemFilters } from '../../../reducers/itemFilters.js'
+import { sGetFilterBarFilters } from '../../../reducers/itemFilters.js'
 import FilterBadge from './FilterBadge.jsx'
 import classes from './styles/FilterBar.module.css'
 
@@ -59,11 +60,11 @@ FilterBar.propTypes = {
 }
 
 const mapStateToProps = (state) => ({
-    filters: msGetNamedItemFilters(state),
+    filters: sGetFilterBarFilters(state),
 })
 
 export default connect(mapStateToProps, {
-    // Called with no arguments, so the button's click payload does not become keepIds
-    removeAllFilters: () => acClearItemFilters(),
+    // Keeps the country selection, because the filter bar does not show it
+    removeAllFilters: () => acClearItemFilters([FILTER_ORG_UNIT]),
     removeFilter: acRemoveItemFilter,
 })(FilterBar)

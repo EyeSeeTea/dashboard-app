@@ -3,6 +3,7 @@ import reducer, {
     REMOVE_ITEM_FILTER,
     CLEAR_ITEM_FILTERS,
     msGetNamedItemFilters,
+    sGetFilterBarFilters,
 } from '../itemFilters.js'
 
 const testKey = 'ou'
@@ -142,6 +143,29 @@ describe('msGetNamedItemFilters', () => {
         }
         expect(msGetNamedItemFilters(state)).toEqual([
             { id: 'xx', name: 'xx', values: [{ id: 'foo', name: 'Foo' }] },
+        ])
+    })
+})
+
+describe('sGetFilterBarFilters', () => {
+    it('leaves out the org unit filter and keeps the others', () => {
+        const state = {
+            itemFilters: {
+                ou: [{ id: 'ImspTQPwCqd', name: 'Sierra Leone' }],
+                pe: [{ id: '2026', name: '2026' }],
+            },
+            dimensions: [
+                { id: 'pe', name: 'Period' },
+                { id: 'ou', name: 'Organisation unit' },
+            ],
+        }
+
+        expect(sGetFilterBarFilters(state)).toEqual([
+            {
+                id: 'pe',
+                name: 'Period',
+                values: [{ id: '2026', name: '2026' }],
+            },
         ])
     })
 })

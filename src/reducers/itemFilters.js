@@ -1,4 +1,7 @@
-import { getPredefinedDimensionProp } from '@dhis2/analytics'
+import {
+    DIMENSION_ID_ORGUNIT,
+    getPredefinedDimensionProp,
+} from '@dhis2/analytics'
 import pick from 'lodash/pick.js'
 import { createSelector } from 'reselect'
 import { sGetDimensions } from './dimensions.js'
@@ -59,4 +62,12 @@ export const msGetNamedItemFilters = createSelector(
 
             return arr
         }, [])
+)
+
+// The country selector controls the org unit filter, so the Filter menu and the filter bar leave it out
+export const isFilterUiDimension = (id) => id !== DIMENSION_ID_ORGUNIT
+
+export const sGetFilterBarFilters = createSelector(
+    [msGetNamedItemFilters],
+    (filters) => filters.filter(({ id }) => isFilterUiDimension(id))
 )

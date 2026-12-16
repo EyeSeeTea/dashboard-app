@@ -108,3 +108,17 @@ test('shows button when filters are not restricted', () => {
     )
     expect(screen.getByRole('button')).toBeVisible()
 })
+
+test('is null when filters are restricted and only the org unit filter is allowed', () => {
+    const props = {
+        allowedFilters: ['ou'],
+        restrictFilters: true,
+    }
+
+    const { container } = render(
+        <Provider store={createMockStore()}>
+            <FilterSelector {...props} />
+        </Provider>
+    )
+    expect(container.firstChild).toBeNull()
+})
