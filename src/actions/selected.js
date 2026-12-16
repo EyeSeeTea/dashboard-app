@@ -10,7 +10,7 @@ import {
 } from '../reducers/selected.js'
 import { acAppendDashboards } from './dashboards.js'
 import { acClearItemActiveTypes } from './itemActiveTypes.js'
-import { acClearItemFilters } from './itemFilters.js'
+import { FILTER_ORG_UNIT, acClearItemFilters } from './itemFilters.js'
 import { acClearVisualizations } from './visualizations.js'
 
 // actions
@@ -45,7 +45,7 @@ export const tSetSelectedDashboardById =
         }
 
         if (id !== sGetSelectedId(getState())) {
-            dispatch(acClearItemFilters())
+            dispatch(acClearItemFilters([FILTER_ORG_UNIT]))
             dispatch(acClearVisualizations())
             dispatch(acClearItemActiveTypes())
         }
@@ -63,7 +63,7 @@ export const tSetSelectedDashboardByIdOffline =
         }
 
         if (id !== sGetSelectedId(getState())) {
-            dispatch(acClearItemFilters())
+            dispatch(acClearItemFilters([FILTER_ORG_UNIT]))
             dispatch(acClearVisualizations())
             dispatch(acClearItemActiveTypes())
         }

@@ -3,6 +3,7 @@ import React from 'react'
 import { Provider as ReduxProvider } from 'react-redux'
 import App from './components/App.jsx'
 import AppDataProvider from './components/AppDataProvider/AppDataProvider.jsx'
+import { CountrySelectionLoader } from './components/CountrySelector/CountrySelectionLoader.jsx'
 import WindowDimensionsProvider from './components/WindowDimensionsProvider.jsx'
 import configureStore from './configureStore.js'
 
@@ -21,9 +22,11 @@ const AppWrapper = () => {
     return (
         <ReduxProvider store={configureStore(dataEngine)}>
             <AppDataProvider>
-                <WindowDimensionsProvider>
-                    <App />
-                </WindowDimensionsProvider>
+                <CountrySelectionLoader>
+                    <WindowDimensionsProvider>
+                        <App />
+                    </WindowDimensionsProvider>
+                </CountrySelectionLoader>
             </AppDataProvider>
         </ReduxProvider>
     )

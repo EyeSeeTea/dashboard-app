@@ -8,7 +8,7 @@ import { tFetchDashboards } from '../actions/dashboards.js'
 import { acClearDashboardsFilter } from '../actions/dashboardsFilter.js'
 import { acClearEditDashboard } from '../actions/editDashboard.js'
 import { acClearItemActiveTypes } from '../actions/itemActiveTypes.js'
-import { acClearItemFilters } from '../actions/itemFilters.js'
+import { FILTER_ORG_UNIT, acClearItemFilters } from '../actions/itemFilters.js'
 import { acClearPrintDashboard } from '../actions/printDashboard.js'
 import { acSetSelected } from '../actions/selected.js'
 import { tSetShowDescription } from '../actions/showDescription.js'
@@ -119,7 +119,7 @@ const mapDispatchToProps = {
         dispatch(acClearVisualizations())
         dispatch(acClearEditDashboard())
         dispatch(acClearPrintDashboard())
-        dispatch(acClearItemFilters())
+        dispatch(acClearItemFilters([FILTER_ORG_UNIT]))
         dispatch(acClearActiveModalDimension())
         dispatch(acClearItemActiveTypes())
     },

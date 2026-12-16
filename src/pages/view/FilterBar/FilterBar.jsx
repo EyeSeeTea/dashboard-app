@@ -63,6 +63,7 @@ const mapStateToProps = (state) => ({
 })
 
 export default connect(mapStateToProps, {
-    removeAllFilters: acClearItemFilters,
+    // Called with no arguments, so the button's click payload does not become keepIds
+    removeAllFilters: () => acClearItemFilters(),
     removeFilter: acRemoveItemFilter,
 })(FilterBar)

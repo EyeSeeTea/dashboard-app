@@ -59,7 +59,17 @@ export const findMatchingPaths = (nodes, text) =>
         ...findMatchingPaths(node.children, text),
     ])
 
-export const toOrgUnitItemFilter = ({ id, displayName, path }) => ({
+export const isWithinRoots = (path, rootIds) =>
+    toIds(path).some((id) => rootIds.includes(id))
+
+// Same shape as the org unit values of the existing filter dialog
+export const nodeToOrgUnit = ({ id, displayName, path }) => ({
+    id,
+    name: displayName,
+    path,
+})
+
+export const toOrgUnitItemFilter = (orgUnit) => ({
     id: FILTER_ORG_UNIT,
-    value: [{ id, name: displayName, path }],
+    value: [orgUnit],
 })

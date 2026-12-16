@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-16T07:13:37.458Z\n"
-"PO-Revision-Date: 2026-12-16T07:13:37.460Z\n"
+"POT-Creation-Date: 2026-12-16T07:37:22.984Z\n"
+"PO-Revision-Date: 2026-12-16T07:37:22.986Z\n"
 
 msgid "Untitled dashboard"
 msgstr "Untitled dashboard"
@@ -41,6 +41,12 @@ msgstr "Network error"
 
 msgid "Could not load app data"
 msgstr "Could not load app data"
+
+msgid "Could not load your saved country or region. {{error}}"
+msgstr "Could not load your saved country or region. {{error}}"
+
+msgid "Could not save your country or region for the next visit. {{error}}"
+msgstr "Could not save your country or region for the next visit. {{error}}"
 
 msgid "Select a country or region"
 msgstr "Select a country or region"

@@ -4,6 +4,8 @@ import {
     findMatchingPaths,
     getAncestorPaths,
     getExpandedPaths,
+    isWithinRoots,
+    nodeToOrgUnit,
     toOrgUnitItemFilter,
 } from '../orgUnitTree.js'
 
@@ -133,11 +135,41 @@ describe('findMatchingPaths', () => {
     })
 })
 
+describe('isWithinRoots', () => {
+    it('is true for the root itself', () => {
+        expect(isWithinRoots(AFR.path, ['afr'])).toBe(true)
+    })
+
+    it('is true for a country below the root', () => {
+        expect(isWithinRoots(NIGERIA.path, ['afr'])).toBe(true)
+    })
+
+    it('is false for a country in another region', () => {
+        expect(isWithinRoots(SPAIN.path, ['afr'])).toBe(false)
+    })
+
+    it('is false for a unit above the root', () => {
+        expect(isWithinRoots(GLOBAL.path, ['afr'])).toBe(false)
+    })
+})
+
+describe('nodeToOrgUnit', () => {
+    it('keeps id, name and path, and drops the children', () => {
+        expect(nodeToOrgUnit(leaf(NIGERIA))).toEqual({
+            id: 'nigeria',
+            name: 'Nigeria',
+            path: NIGERIA.path,
+        })
+    })
+})
+
 describe('toOrgUnitItemFilter', () => {
     it('makes an org unit filter with one value', () => {
-        expect(toOrgUnitItemFilter(NIGERIA)).toEqual({
+        const orgUnit = { id: 'nigeria', name: 'Nigeria', path: NIGERIA.path }
+
+        expect(toOrgUnitItemFilter(orgUnit)).toEqual({
             id: 'ou',
-            value: [{ id: 'nigeria', name: 'Nigeria', path: NIGERIA.path }],
+            value: [orgUnit],
         })
     })
 })

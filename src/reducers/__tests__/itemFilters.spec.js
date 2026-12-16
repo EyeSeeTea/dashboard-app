@@ -44,6 +44,34 @@ describe('item filter reducer', () => {
 
             expect(actualState).toEqual(expectedState)
         })
+
+        it('should keep the filters in keepIds when it clears', () => {
+            const periodFilter = [{ id: '2019', name: '2019' }]
+            const action = { type: CLEAR_ITEM_FILTERS, keepIds: ['ou'] }
+
+            const actualState = reducer(
+                { ...testState, pe: periodFilter },
+                action
+            )
+
+            expect(actualState).toEqual(testState)
+        })
+
+        it('should clear all filters when keepIds is empty', () => {
+            const action = { type: CLEAR_ITEM_FILTERS, keepIds: [] }
+
+            expect(reducer(testState, action)).toEqual(
+                DEFAULT_STATE_ITEM_FILTERS
+            )
+        })
+
+        it('should return no filters when a kept filter is not set', () => {
+            const action = { type: CLEAR_ITEM_FILTERS, keepIds: ['ou'] }
+
+            expect(
+                reducer({ pe: [{ id: '2019', name: '2019' }] }, action)
+            ).toEqual(DEFAULT_STATE_ITEM_FILTERS)
+        })
     })
 })
 
@@ -52,6 +80,20 @@ describe('msGetNamedItemFilters', () => {
         { id: 'pe', name: 'Period' },
         { id: 'ou', name: 'Organisation unit' },
     ]
+
+    it('uses the predefined name before the dimensions load', () => {
+        const state = {
+            itemFilters: { ou: [{ id: 'ImspTQPwCqd', name: 'Sierra Leone' }] },
+            dimensions: [],
+        }
+        expect(msGetNamedItemFilters(state)).toEqual([
+            {
+                id: 'ou',
+                name: 'Organisation unit',
+                values: [{ id: 'ImspTQPwCqd', name: 'Sierra Leone' }],
+            },
+        ])
+    })
 
     it('returns an empty array when filters is DEFAULT_STATE_ITEM_FILTERS', () => {
         const state = {
@@ -98,7 +140,8 @@ describe('msGetNamedItemFilters', () => {
             itemFilters: filters,
             dimensions,
         }
-        // This will throw because .find returns undefined and .name is accessed
-        expect(() => msGetNamedItemFilters(state)).toThrow()
+        expect(msGetNamedItemFilters(state)).toEqual([
+            { id: 'xx', name: 'xx', values: [{ id: 'foo', name: 'Foo' }] },
+        ])
     })
 })

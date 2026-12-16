@@ -1,3 +1,5 @@
+import { getPredefinedDimensionProp } from '@dhis2/analytics'
+import pick from 'lodash/pick.js'
 import { createSelector } from 'reselect'
 import { sGetDimensions } from './dimensions.js'
 
@@ -23,7 +25,9 @@ export default (state = DEFAULT_STATE_ITEM_FILTERS, action) => {
             return newState
         }
         case CLEAR_ITEM_FILTERS: {
-            return DEFAULT_STATE_ITEM_FILTERS
+            return action.keepIds?.length
+                ? pick(state, action.keepIds)
+                : DEFAULT_STATE_ITEM_FILTERS
         }
         default:
             return state
@@ -42,7 +46,11 @@ export const msGetNamedItemFilters = createSelector(
         Object.keys(filters).reduce((arr, id) => {
             arr.push({
                 id: id,
-                name: dimensions.find((dimension) => dimension.id === id).name,
+                // The dimensions can load after a filter is set, for example a restored country selection
+                name:
+                    dimensions.find((dimension) => dimension.id === id)?.name ??
+                    getPredefinedDimensionProp(id, 'name') ??
+                    id,
                 values: filters[id].map((value) => ({
                     id: value.id,
                     name: value.displayName || value.name,
