@@ -1,4 +1,4 @@
-const NAMESPACE = 'dashboard'
+export const NAMESPACE = 'dashboard'
 
 const hasDashboardNamespace = async (dataEngine) => {
     const userDataStore = await dataEngine.query({

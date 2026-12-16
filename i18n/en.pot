@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-15T08:59:59.825Z\n"
-"PO-Revision-Date: 2026-12-15T08:59:59.826Z\n"
+"POT-Creation-Date: 2026-12-16T07:37:22.984Z\n"
+"PO-Revision-Date: 2026-12-16T07:37:22.986Z\n"
 
 msgid "Untitled dashboard"
 msgstr "Untitled dashboard"
@@ -41,6 +41,27 @@ msgstr "Network error"
 
 msgid "Could not load app data"
 msgstr "Could not load app data"
+
+msgid "Could not load your saved country or region. {{error}}"
+msgstr "Could not load your saved country or region. {{error}}"
+
+msgid "Could not save your country or region for the next visit. {{error}}"
+msgstr "Could not save your country or region for the next visit. {{error}}"
+
+msgid "Select a country or region"
+msgstr "Select a country or region"
+
+msgid "Could not load organisation units. {{error}}"
+msgstr "Could not load organisation units. {{error}}"
+
+msgid "You do not have access to a country or region"
+msgstr "You do not have access to a country or region"
+
+msgid "No organisation units found for \"{{- text}}\""
+msgstr "No organisation units found for \"{{- text}}\""
+
+msgid "Search for a country or region"
+msgstr "Search for a country or region"
 
 msgid "New dashboard: external"
 msgstr "New dashboard: external"
@@ -423,6 +444,9 @@ msgstr "Apps"
 
 msgid "Users"
 msgstr "Users"
+
+msgid "Could not load the dashboard filters. {{message}}"
+msgstr "Could not load the dashboard filters. {{message}}"
 
 msgid "Could not update dashboard {{name}}"
 msgstr "Could not update dashboard {{name}}"

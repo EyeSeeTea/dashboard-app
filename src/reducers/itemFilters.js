@@ -1,3 +1,8 @@
+import {
+    DIMENSION_ID_ORGUNIT,
+    getPredefinedDimensionProp,
+} from '@dhis2/analytics'
+import pick from 'lodash/pick.js'
 import { createSelector } from 'reselect'
 import { sGetDimensions } from './dimensions.js'
 
@@ -23,7 +28,9 @@ export default (state = DEFAULT_STATE_ITEM_FILTERS, action) => {
             return newState
         }
         case CLEAR_ITEM_FILTERS: {
-            return DEFAULT_STATE_ITEM_FILTERS
+            return action.keepIds?.length
+                ? pick(state, action.keepIds)
+                : DEFAULT_STATE_ITEM_FILTERS
         }
         default:
             return state
@@ -34,6 +41,10 @@ export default (state = DEFAULT_STATE_ITEM_FILTERS, action) => {
 
 export const sGetItemFiltersRoot = (state) => state.itemFilters
 
+// The country selector sets one org unit at a time
+export const sGetSelectedOrgUnit = (state) =>
+    sGetItemFiltersRoot(state)[DIMENSION_ID_ORGUNIT]?.[0]
+
 // simplify the filters structure to:
 // [{ id: 'pe', name: 'Period', values: [{ id: 2019: name: '2019' }, {id: 'LAST_MONTH', name: 'Last month' }]}, ...]
 export const msGetNamedItemFilters = createSelector(
@@ -42,7 +53,11 @@ export const msGetNamedItemFilters = createSelector(
         Object.keys(filters).reduce((arr, id) => {
             arr.push({
                 id: id,
-                name: dimensions.find((dimension) => dimension.id === id).name,
+                // The dimensions can load after a filter is set, for example a restored country selection
+                name:
+                    dimensions.find((dimension) => dimension.id === id)?.name ??
+                    getPredefinedDimensionProp(id, 'name') ??
+                    id,
                 values: filters[id].map((value) => ({
                     id: value.id,
                     name: value.displayName || value.name,
@@ -51,4 +66,12 @@ export const msGetNamedItemFilters = createSelector(
 
             return arr
         }, [])
+)
+
+// The country selector controls the org unit filter, so the filter bar and the print filter list leave it out
+const isFilterUiDimension = (id) => id !== DIMENSION_ID_ORGUNIT
+
+export const sGetFiltersWithoutOrgUnit = createSelector(
+    [msGetNamedItemFilters],
+    (filters) => filters.filter(({ id }) => isFilterUiDimension(id))
 )

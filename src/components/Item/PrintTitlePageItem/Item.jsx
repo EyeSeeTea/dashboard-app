@@ -3,7 +3,10 @@ import PropTypes from 'prop-types'
 import React from 'react'
 import { connect } from 'react-redux'
 import { sGetIsEditing } from '../../../reducers/editDashboard.js'
-import { msGetNamedItemFilters } from '../../../reducers/itemFilters.js'
+import {
+    sGetFiltersWithoutOrgUnit,
+    sGetSelectedOrgUnit,
+} from '../../../reducers/itemFilters.js'
 import {
     sGetPrintDashboardName,
     sGetPrintDashboardDescription,
@@ -19,6 +22,7 @@ const EMPTY_ARRAY = []
 
 const PrintTitlePageItem = ({
     name = '',
+    orgUnitName,
     description = '',
     itemFilters = EMPTY_ARRAY,
     showDescription = false,
@@ -36,6 +40,14 @@ const PrintTitlePageItem = ({
     return (
         <div className={classes.titlePage}>
             <p className={classes.name}>{name}</p>
+            {orgUnitName && (
+                <p
+                    className={classes.orgUnit}
+                    data-test="print-title-page-org-unit"
+                >
+                    {orgUnitName}
+                </p>
+            )}
             {showDescription && description && (
                 <p className={classes.description}>{description}</p>
             )}
@@ -55,6 +67,7 @@ PrintTitlePageItem.propTypes = {
     description: PropTypes.string,
     itemFilters: PropTypes.array,
     name: PropTypes.string,
+    orgUnitName: PropTypes.string,
     showDescription: PropTypes.bool,
 }
 
@@ -71,8 +84,9 @@ const mapStateToProps = (state) => {
 
     return {
         name,
+        orgUnitName: sGetSelectedOrgUnit(state)?.name,
         description,
-        itemFilters: msGetNamedItemFilters(state),
+        itemFilters: sGetFiltersWithoutOrgUnit(state),
         showDescription: sGetShowDescription(state),
     }
 }

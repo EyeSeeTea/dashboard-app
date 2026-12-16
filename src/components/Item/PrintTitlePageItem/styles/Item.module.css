@@ -11,6 +11,13 @@
     user-select: text;
 }
 
+.orgUnit {
+    margin-block-start: calc(-1 * var(--spacers-dp8));
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--colors-grey700);
+}
+
 .description {
     margin-inline-end: 10px;
     font-size: 14px;

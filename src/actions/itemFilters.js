@@ -19,6 +19,7 @@ export const acRemoveItemFilter = (id) => ({
     id,
 })
 
-export const acClearItemFilters = () => ({
+export const acClearItemFilters = (keepIds = []) => ({
     type: CLEAR_ITEM_FILTERS,
+    keepIds,
 })

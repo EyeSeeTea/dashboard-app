@@ -19,7 +19,7 @@ const queryDefinition = {
     rootOrgUnits: {
         resource: 'organisationUnits',
         params: {
-            fields: 'id,displayName,name',
+            fields: 'id,displayName,name,path',
             userDataViewFallback: true,
             paging: false,
         },

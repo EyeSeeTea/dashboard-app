@@ -1,0 +1,46 @@
+.container {
+    min-inline-size: 360px;
+    max-inline-size: 560px;
+    border: 1px solid var(--colors-grey200);
+    border-radius: 3px;
+    box-shadow: var(--elevations-e300);
+    background-color: var(--colors-white);
+}
+.searchWrap {
+    padding-block: 8px 4px;
+    padding-inline: 8px;
+}
+.scrollbox {
+    max-block-size: min(600px, calc(100vh - 152px));
+    overflow-y: auto;
+    padding: 8px;
+}
+.message {
+    display: flex;
+    justify-content: center;
+    color: var(--colors-grey700);
+    font-size: 13px;
+    line-height: 16px;
+    padding-block: 8px;
+    margin: 0;
+}
+.nodeLabel {
+    border: none;
+    border-radius: 3px;
+    background: none;
+    color: var(--colors-grey900);
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 20px;
+    padding-block: 2px;
+    padding-inline: 4px;
+    text-align: start;
+}
+.nodeLabel:hover,
+.nodeLabel:focus-visible {
+    background-color: var(--colors-grey200);
+}
+.selected {
+    background-color: var(--colors-teal100);
+    font-weight: 500;
+}
