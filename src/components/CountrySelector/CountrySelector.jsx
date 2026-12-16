@@ -3,15 +3,12 @@ import i18n from '@dhis2/d2-i18n'
 import { DropdownButton } from '@dhis2/ui'
 import React, { useMemo, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { FILTER_ORG_UNIT, acAddItemFilter } from '../../actions/itemFilters.js'
-import { sGetItemFiltersRoot } from '../../reducers/itemFilters.js'
+import { acAddItemFilter } from '../../actions/itemFilters.js'
+import { sGetSelectedOrgUnit } from '../../reducers/itemFilters.js'
 import { useRootOrgUnits } from '../AppDataProvider/AppDataProvider.jsx'
 import { apiSaveOrgUnit } from './countrySelection.js'
 import { CountrySelectorMenu } from './CountrySelectorMenu.jsx'
 import { nodeToOrgUnit, toOrgUnitItemFilter } from './orgUnitTree.js'
-
-const sGetSelectedOrgUnit = (state) =>
-    sGetItemFiltersRoot(state)[FILTER_ORG_UNIT]?.[0]
 
 export const CountrySelector = () => {
     const [open, setOpen] = useState(false)

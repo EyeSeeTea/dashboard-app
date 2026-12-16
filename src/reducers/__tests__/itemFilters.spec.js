@@ -3,7 +3,8 @@ import reducer, {
     REMOVE_ITEM_FILTER,
     CLEAR_ITEM_FILTERS,
     msGetNamedItemFilters,
-    sGetFilterBarFilters,
+    sGetFiltersWithoutOrgUnit,
+    sGetSelectedOrgUnit,
 } from '../itemFilters.js'
 
 const testKey = 'ou'
@@ -147,7 +148,7 @@ describe('msGetNamedItemFilters', () => {
     })
 })
 
-describe('sGetFilterBarFilters', () => {
+describe('sGetFiltersWithoutOrgUnit', () => {
     it('leaves out the org unit filter and keeps the others', () => {
         const state = {
             itemFilters: {
@@ -160,12 +161,32 @@ describe('sGetFilterBarFilters', () => {
             ],
         }
 
-        expect(sGetFilterBarFilters(state)).toEqual([
+        expect(sGetFiltersWithoutOrgUnit(state)).toEqual([
             {
                 id: 'pe',
                 name: 'Period',
                 values: [{ id: '2026', name: '2026' }],
             },
         ])
+    })
+})
+
+describe('sGetSelectedOrgUnit', () => {
+    it('returns the selected org unit', () => {
+        const nigeria = {
+            id: 'nigeria',
+            name: 'Nigeria',
+            path: '/g/afr/nigeria',
+        }
+
+        expect(sGetSelectedOrgUnit({ itemFilters: { ou: [nigeria] } })).toEqual(
+            nigeria
+        )
+    })
+
+    it('returns undefined when no org unit is selected', () => {
+        expect(
+            sGetSelectedOrgUnit({ itemFilters: { pe: [{ id: '2026' }] } })
+        ).toBeUndefined()
     })
 })

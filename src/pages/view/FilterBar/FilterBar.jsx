@@ -9,7 +9,7 @@ import {
     acClearItemFilters,
 } from '../../../actions/itemFilters.js'
 import ConfirmActionDialog from '../../../components/ConfirmActionDialog.jsx'
-import { sGetFilterBarFilters } from '../../../reducers/itemFilters.js'
+import { sGetFiltersWithoutOrgUnit } from '../../../reducers/itemFilters.js'
 import FilterBadge from './FilterBadge.jsx'
 import classes from './styles/FilterBar.module.css'
 
@@ -60,7 +60,7 @@ FilterBar.propTypes = {
 }
 
 const mapStateToProps = (state) => ({
-    filters: sGetFilterBarFilters(state),
+    filters: sGetFiltersWithoutOrgUnit(state),
 })
 
 export default connect(mapStateToProps, {

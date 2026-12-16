@@ -41,6 +41,10 @@ export default (state = DEFAULT_STATE_ITEM_FILTERS, action) => {
 
 export const sGetItemFiltersRoot = (state) => state.itemFilters
 
+// The country selector sets one org unit at a time
+export const sGetSelectedOrgUnit = (state) =>
+    sGetItemFiltersRoot(state)[DIMENSION_ID_ORGUNIT]?.[0]
+
 // simplify the filters structure to:
 // [{ id: 'pe', name: 'Period', values: [{ id: 2019: name: '2019' }, {id: 'LAST_MONTH', name: 'Last month' }]}, ...]
 export const msGetNamedItemFilters = createSelector(
@@ -64,10 +68,10 @@ export const msGetNamedItemFilters = createSelector(
         }, [])
 )
 
-// The country selector controls the org unit filter, so the Filter menu and the filter bar leave it out
+// The country selector controls the org unit filter, so the Filter menu, the filter bar and the print filter list leave it out
 export const isFilterUiDimension = (id) => id !== DIMENSION_ID_ORGUNIT
 
-export const sGetFilterBarFilters = createSelector(
+export const sGetFiltersWithoutOrgUnit = createSelector(
     [msGetNamedItemFilters],
     (filters) => filters.filter(({ id }) => isFilterUiDimension(id))
 )
