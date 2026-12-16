@@ -31,7 +31,6 @@ import {
 } from '../../../reducers/selected.js'
 import { sGetShowDescription } from '../../../reducers/showDescription.js'
 import { UpdateSupersetDashboardModal } from '../ConfigureSupersetDashboard/UpdateSupersetDashboardModal.jsx'
-import FilterSelector from './FilterSelector.jsx'
 import classes from './styles/ActionsBar.module.css'
 
 const ActionsBar = ({
@@ -45,8 +44,6 @@ const ActionsBar = ({
     showAlert,
     updateShowDescription,
     removeAllFilters,
-    restrictFilters,
-    allowedFilters,
     filtersLength,
     dashboardItems,
 }) => {
@@ -277,10 +274,6 @@ const ActionsBar = ({
                             </Button>
                         </OfflineTooltip>
                     ) : null}
-                    <FilterSelector
-                        allowedFilters={allowedFilters}
-                        restrictFilters={restrictFilters}
-                    />
                 </div>
                 <DropdownButton
                     dataTest="more-actions-button"
@@ -328,13 +321,11 @@ const ActionsBar = ({
 
 ActionsBar.propTypes = {
     access: PropTypes.object,
-    allowedFilters: PropTypes.array,
     dashboardItems: PropTypes.array,
     embedded: PropTypes.bool,
     filtersLength: PropTypes.number,
     id: PropTypes.string,
     removeAllFilters: PropTypes.func,
-    restrictFilters: PropTypes.bool,
     setSlideshow: PropTypes.func,
     showAlert: PropTypes.func,
     showDescription: PropTypes.bool,

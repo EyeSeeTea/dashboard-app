@@ -68,8 +68,8 @@ export const msGetNamedItemFilters = createSelector(
         }, [])
 )
 
-// The country selector controls the org unit filter, so the Filter menu, the filter bar and the print filter list leave it out
-export const isFilterUiDimension = (id) => id !== DIMENSION_ID_ORGUNIT
+// The country selector controls the org unit filter, so the filter bar and the print filter list leave it out
+const isFilterUiDimension = (id) => id !== DIMENSION_ID_ORGUNIT
 
 export const sGetFiltersWithoutOrgUnit = createSelector(
     [msGetNamedItemFilters],

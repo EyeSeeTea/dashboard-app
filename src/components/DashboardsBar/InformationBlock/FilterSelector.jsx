@@ -14,10 +14,6 @@ import useDimensions from '../../../modules/useDimensions.js'
 import { sGetActiveModalDimension } from '../../../reducers/activeModalDimension.js'
 import { sGetItemFiltersRoot } from '../../../reducers/itemFilters.js'
 import { sGetSelectedIsEmbedded } from '../../../reducers/selected.js'
-import {
-    getFilterMenuAllowedFilters,
-    getFilterMenuDimensions,
-} from '../../CountrySelector/filterUi.js'
 import DropdownButton from '../../DropdownButton/DropdownButton.jsx'
 import FilterDialog from './FilterDialog.jsx'
 
@@ -25,7 +21,6 @@ const FilterSelector = (props) => {
     const [filterDialogIsOpen, setFilterDialogIsOpen] = useState(false)
     const dimensions = useDimensions(filterDialogIsOpen)
     const { isDisconnected: offline } = useDhis2ConnectionStatus()
-    const allowedFilters = getFilterMenuAllowedFilters(props.allowedFilters)
 
     const toggleFilterDialogIsOpen = () =>
         setFilterDialogIsOpen(!filterDialogIsOpen)
@@ -42,22 +37,28 @@ const FilterSelector = (props) => {
         )
     }
 
+    const filterDimensions = () => {
+        if (!props.restrictFilters) {
+            return dimensions
+        } else {
+            return dimensions.filter((d) =>
+                [...props.allowedFilters].includes(d.id)
+            )
+        }
+    }
+
     const getFilterSelector = () => (
         <Card dataTest="dashboard-filter-popover">
             <DimensionsPanel
                 style={{ width: '320px' }}
-                dimensions={getFilterMenuDimensions(
-                    dimensions,
-                    props.restrictFilters,
-                    allowedFilters
-                )}
+                dimensions={filterDimensions()}
                 onDimensionClick={selectDimension}
                 selectedIds={Object.keys(props.initiallySelectedItems)}
             />
         </Card>
     )
 
-    return props.restrictFilters && !allowedFilters.length ? null : (
+    return props.restrictFilters && !props.allowedFilters?.length ? null : (
         <>
             <DropdownButton
                 secondary
