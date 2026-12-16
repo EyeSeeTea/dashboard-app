@@ -1,5 +1,6 @@
 import { apiFetchDimensions } from '@dhis2/analytics'
-import { useDataEngine } from '@dhis2/app-runtime'
+import { useAlert, useDataEngine } from '@dhis2/app-runtime'
+import i18n from '@dhis2/d2-i18n'
 import { useEffect } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { acSetDimensions } from '../actions/dimensions.js'
@@ -11,6 +12,13 @@ const useDimensions = (doFetch) => {
     const userSettings = useUserSettings()
     const dimensions = useSelector((state) => state.dimensions)
     const dispatch = useDispatch()
+    const { show: showFetchError } = useAlert(
+        ({ message }) =>
+            i18n.t('Could not load the dashboard filters. {{message}}', {
+                message,
+            }),
+        { critical: true }
+    )
 
     useEffect(() => {
         const fetchDimensions = async () => {
@@ -23,8 +31,8 @@ const useDimensions = (doFetch) => {
                 dispatch(
                     acSetDimensions(getFilteredDimensions(unfilteredDimensions))
                 )
-            } catch (e) {
-                console.error(e)
+            } catch (error) {
+                showFetchError({ message: error.message })
             }
         }
 
@@ -37,6 +45,7 @@ const useDimensions = (doFetch) => {
         userSettings.displayProperty,
         dispatch,
         dataEngine,
+        showFetchError,
     ])
 
     return dimensions

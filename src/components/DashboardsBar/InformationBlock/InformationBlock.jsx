@@ -10,6 +10,7 @@ import {
     sGetSelected,
     sGetSelectedIsEmbedded,
 } from '../../../reducers/selected.js'
+import { CountrySelector } from '../../CountrySelector/CountrySelector.jsx'
 import { useWindowDimensions } from '../../WindowDimensionsProvider.jsx'
 import ActionsBar from './ActionsBar.jsx'
 import { apiStarDashboard } from './apiStarDashboard.js'
@@ -62,6 +63,7 @@ const InformationBlock = ({
                     starred={starred}
                     onClick={toggleDashboardStarred}
                 />
+                <CountrySelector />
                 {!isSmallScreen(width) && <LastUpdatedTag id={id} />}
                 {isEmbeddedDashboard && !isSmallScreen(width) && (
                     <ExternalSourceTag />
